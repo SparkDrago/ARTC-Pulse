@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: artc-pulse
+    runtime: docker
+    plan: free
+    region: virginia
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeployTrigger: off
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: PULSE_DATA_KEY
+        sync: false
+      - key: PULSE_SETUP_KEY
+        generateValue: true
+      - key: PULSE_PUBLIC_ORIGIN
+        sync: false
+      - key: PYTHONUNBUFFERED
+        value: "1"

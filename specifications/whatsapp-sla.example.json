@@ -1,0 +1,66 @@
+{
+  "artifact_type": "proposed_configuration_example_not_live_settings",
+  "version": 1,
+  "hosting": "online-pulse",
+  "timezone": "Asia/Dubai",
+  "enabled": false,
+  "execution_mode": "shadow",
+  "sla_seconds": {
+    "pickup": 60,
+    "first_response": 120,
+    "customer_reply": 180,
+    "supervisor_escalation": 300
+  },
+  "clock_policy": {
+    "first_response_origin": "human_queue_entry",
+    "reply_origin": "oldest_unanswered_customer_message",
+    "escalation_origin": "current_unanswered_episode_start",
+    "reset_on_transfer": false,
+    "slack_ack_stops_clock": false,
+    "service_hours_mode": "requires_supervisor_selection"
+  },
+  "monitor": {
+    "proposed_interval_seconds": 15,
+    "proposed_tick_budget_seconds": 12,
+    "stale_after_seconds": 45,
+    "source_contract_verified": false,
+    "waiting_chat_state": null,
+    "accepted_chat_state": 2,
+    "complete_pagination_required": true,
+    "carryovers_required": true
+  },
+  "rotation": {
+    "mode": "manual",
+    "week_starts": "monday",
+    "primary_person_id": null,
+    "backup_person_ids": [],
+    "actual_twixor_owner_routes_accepted_chats": true,
+    "write_twixor_assignments": false
+  },
+  "slack": {
+    "notification_mode": "both",
+    "send_enabled": false,
+    "team_channel_id": null,
+    "escalation_channel_id": null,
+    "supervisor_user_ids": [],
+    "agent_user_mappings": {},
+    "include_customer_content": false,
+    "warn_at_fraction": 0.8,
+    "proposed_per_channel_messages_per_second": 1
+  },
+  "privacy": {
+    "persist_transcripts": false,
+    "persist_customer_names": false,
+    "persist_customer_numbers": false,
+    "chat_identifiers": "keyed_opaque_reference_and_encrypted_provider_lookup"
+  },
+  "activation_requires": [
+    "verified_queue_and_message_contract",
+    "confirmed_source_rate_limits",
+    "project_scheduler_permissions_and_usage_headroom",
+    "service_hours_and_off_hours_policy",
+    "manual_duty_and_provider_identity_mapping",
+    "approved_slack_app_and_recipient_mapping",
+    "explicit_supervisor_test_and_enable"
+  ]
+}

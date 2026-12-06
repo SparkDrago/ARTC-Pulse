@@ -1,0 +1,21 @@
+# Local data, secrets and build output — never commit
+data/
+.deps/
+.venv/
+__pycache__/
+*.pyc
+*.sqlite*
+*.dpapi
+*.tmp
+.env*
+.vercel/
+deploy-source/
+render-source/
+release-proof/
+_backup-*/
+.test-work/
+.pytest_cache/
+deploy-log.txt
+vercel-status.txt
+# Headless Chromium bundle for the GreytHR browser sign-in (~70 MB): too large for git.
+app/browser/*.br

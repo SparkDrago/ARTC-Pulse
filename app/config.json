@@ -1,0 +1,10 @@
+{
+  "version": "pilot-1",
+  "timezone": "Asia/Dubai",
+  "calibrated": false,
+  "roles": {
+    "voice": {"label": "Voice support", "standard_minutes": 4, "fixed_rate": 48, "peer_rate": 50, "sample_count": 800, "agents": 8, "agent_weeks": 32, "weights": {"Q": 0.35, "P": 0.25, "O": 0.20, "S": 0.10, "A": 0.10}},
+    "chat": {"label": "Chat support", "standard_minutes": 6, "fixed_rate": 42, "peer_rate": 44, "sample_count": 500, "agents": 6, "agent_weeks": 24, "weights": {"Q": 0.35, "P": 0.25, "O": 0.15, "S": 0.15, "A": 0.10}},
+    "crm": {"label": "CRM qualification", "standard_minutes": 10, "fixed_rate": 36, "peer_rate": 38, "sample_count": 300, "agents": 5, "agent_weeks": 20, "weights": {"Q": 0.30, "P": 0.20, "O": 0.30, "S": 0.10, "A": 0.10}}
+  }
+}

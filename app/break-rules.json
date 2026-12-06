@@ -1,0 +1,7 @@
+{
+  "limits_minutes": {"Break": 15, "Lunch": 30, "Friday Prayer": 30},
+  "requires_approval": ["Personal", "Chats", "Training", "Coaching"],
+  "concurrent_break_reasons": ["Break", "Lunch", "Friday Prayer", "Personal"],
+  "max_concurrent": 1,
+  "friday_only": "Friday Prayer"
+}

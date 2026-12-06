@@ -1,0 +1,7 @@
+record_id,agent_id,observed_at,logged,acd_state,reason,duration_seconds,updated_at
+demo-1-status,demo-1,2026-10-09T15:59:55+04:00,True,ready,,100,2026-10-09T16:00:00+04:00
+demo-2-status,demo-2,2026-10-09T15:59:55+04:00,True,busy,,147,2026-10-09T16:00:00+04:00
+demo-3-status,demo-3,2026-10-09T15:59:55+04:00,True,not_ready,Chats,194,2026-10-09T16:00:00+04:00
+demo-4-status,demo-4,2026-10-09T15:59:55+04:00,True,busy,,241,2026-10-09T16:00:00+04:00
+demo-5-status,demo-5,2026-10-09T15:59:55+04:00,True,not_ready,Outbound Task,288,2026-10-09T16:00:00+04:00
+demo-6-status,demo-6,2026-10-09T15:59:55+04:00,True,,,335,2026-10-09T16:00:00+04:00

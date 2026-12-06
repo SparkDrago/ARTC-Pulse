@@ -1,0 +1,46 @@
+{
+  "status": true,
+  "message": {"code": 0, "message": "Chat history"},
+  "response": {
+    "chats": [
+      {
+        "_id": {"$oid": "DEMO_OID"},
+        "chatId": "chat_demo_001",
+        "cId": 10001,
+        "eId": 1009,
+        "state": 2,
+        "journeyId": "699c4b295979903fa520e53e",
+        "channelId": "699c4aa677e05867ae76b322",
+        "senderId": "REDACTED_BUSINESS_NUMBER",
+        "customerName": "REDACTED_CUSTOMER",
+        "customerNumber": "REDACTED_CUSTOMER_NUMBER",
+        "customerChatChannelType": 1,
+        "channelType": 4,
+        "customerInfo": {"Department": "After-Sales Support", "Language": "English", "After Sales Query": "Book an appointment", "Sales Model": "", "Parts Query": ""},
+        "department": {"$oid": "699c453e77e05867ae76b2ee"},
+        "handlingDept": {"$oid": "699c453e77e05867ae76b2ee"},
+        "serviceId": {"$oid": "699c453e77e05867ae76b2ef"},
+        "handlingAgent": 865526,
+        "isMissed": false,
+        "participants": [865526],
+        "startedOn": {"$date": 1791439240962},
+        "pickedUpTime": {"$date": 1791439259374},
+        "firstResponseTime": {"$date": 1791439266015},
+        "pickedUpInterval": 18417,
+        "pickUpFRDuration": 6641,
+        "startFRDuration": 25053,
+        "lastAgentReply": {"$date": 1791439266015},
+        "messages": [
+          {"message": "Connecting you with a Live Agent, Please hold.", "actionType": 0, "actionBy": 10001, "actionId": "init-001", "actedOn": "2026-10-08T06:00:40Z", "postedOn": {"$date": 1791439240964}},
+          {"actionType": 2, "actionBy": 865526, "actionId": "accept-001", "actedOn": "2026-10-08T06:00:59Z", "actedDateTime": {"$date": 1791439259000}},
+          {"message": "Demo agent greeting", "contentType": "TEXT", "actionType": 3, "actionBy": 865526, "actionId": "reply-001", "actedOn": "2026-10-08T06:01:06Z", "postedOn": {"$date": 1791439266015}}
+        ]
+      }
+    ],
+    "users": [
+      {"_id": "REDACTED_AGENT_EMAIL", "uId": 865526, "name": "Ahmed", "id": 865526, "type": "MOC_ENTERPRISE"},
+      {"_id": "REDACTED_CUSTOMER_NUMBER", "cId": 10001, "name": "REDACTED_CUSTOMER", "id": 10001, "type": "MOC_CUSTOMER"}
+    ],
+    "more": false
+  }
+}

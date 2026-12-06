@@ -1,0 +1,6 @@
+{
+  "version": 2,
+  "functions": {"api/index.py": {"maxDuration": 300, "includeFiles": "app/**"}},
+  "rewrites": [{"source": "/:pulse_path*", "destination": "/api/index?__pulse_route=/:pulse_path*"}],
+  "headers": [{"source": "/(.*)", "headers": [{"key": "Cache-Control", "value": "no-store"}, {"key": "X-Content-Type-Options", "value": "nosniff"}]}]
+}

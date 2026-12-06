@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const root=path.resolve(__dirname,'../app/static'),html=fs.readFileSync(path.join(root,'daily.html'),'utf8'),source=fs.readFileSync(path.join(root,'daily.js'),'utf8');
+const nodes=new Map([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>[m[1],{textContent:'',children:[],replaceChildren(){this.children=[];},append(...items){this.children.push(...items);}}]));
+const get=id=>{assert.ok(nodes.has(id),'Missing real CRM DOM target: '+id);return nodes.get(id);};
+let currentRows;
+const context={$:get,f:x=>x,el:(tag,text)=>({tag,text}),cards:(id)=>get(id),table:(id,cols,rows)=>{get(id);currentRows=rows;},Date};
+vm.createContext(context);
+vm.runInContext(source.split(/\r?\n/).find(line=>line.startsWith('function renderCrm(')),context);
+context.renderCrm({state:'available',as_of:'2026-10-28T03:00:00+00:00',totals:{pending:5,overdue:2},agents:[{name:'Active',pending:1,overdue:2}],inactive_owners:[{name:'Archived',pending:4,overdue:0}]});
+assert.equal(currentRows.length,1);assert.equal(currentRows[0].name,'Active');
+assert.ok(get('crm-inactive').children.some(node=>node.text?.includes('Archived: 4 pending')));
+context.renderCrm({state:'available',as_of:'2026-10-28T03:01:00+00:00',totals:{pending:1,overdue:2},agents:[],inactive_owners:[]});
+assert.equal(get('crm-inactive').children.length,0,'Old archived backlog must clear on a fresh snapshot');
+console.log('Real dashboard CRM markup, active/archive rendering and fresh-snapshot cleanup passed.');

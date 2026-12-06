@@ -1,0 +1,143 @@
+{
+  "name": "Pulse — daily report preview",
+  "nodes": [
+    {
+      "id": "manual",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        240
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "schedule",
+      "name": "Scheduled check",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        440
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 8 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "request",
+      "name": "Fetch local preview",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "url": "http://127.0.0.1:8765/api/report",
+        "options": {
+          "timeout": 10000
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "dataset",
+              "value": "reports"
+            },
+            {
+              "name": "start",
+              "value": "={{ $now.setZone('Asia/Dubai').minus({ days: 1 }).toISODate() }}"
+            },
+            {
+              "name": "end",
+              "value": "={{ $now.setZone('Asia/Dubai').minus({ days: 1 }).toISODate() }}"
+            },
+            {
+              "name": "role",
+              "value": "all"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "check",
+      "name": "Preview only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        740,
+        300
+      ],
+      "parameters": {
+        "jsCode": "if (!$json.text || $json.sent !== false) throw new Error('Unexpected preview response');\nreturn [{json: {...$json, delivery: 'preview_only'}}];"
+      }
+    },
+    {
+      "id": "note",
+      "name": "Local pilot instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        190,
+        0
+      ],
+      "parameters": {
+        "height": 180,
+        "width": 800,
+        "content": "## Local pilot — no Slack delivery\nRun n8n natively on the same computer as the Python server. Loopback is not accessible from n8n Cloud or a separate Docker container. Test manually before enabling. Targets and results are provisional. No credentials are embedded."
+      }
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Fetch local preview",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scheduled check": {
+      "main": [
+        [
+          {
+            "node": "Fetch local preview",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch local preview": {
+      "main": [
+        [
+          {
+            "node": "Preview only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dubai"
+  },
+  "pinData": {},
+  "tags": []
+}

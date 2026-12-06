@@ -1,0 +1,194 @@
+{
+  "scope": "contact-center qualifiers only",
+  "sales_metrics": false,
+  "seed_roster_note": "Initial identities only. The live registry (Accounts → Agent registry & Zoho) is authoritative once saved; code never hardcodes names.",
+  "seed_roster": [
+    {
+      "name": "Taufeeq Ahmed",
+      "group": "qualifiers",
+      "from": "2020-01-01",
+      "calls": [
+        "taufeeq"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "Neha Singh",
+      "group": "qualifiers",
+      "from": "2020-01-01",
+      "calls": [
+        "neha"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "Sonu Shah",
+      "group": "qualifiers",
+      "from": "2020-01-01",
+      "calls": [
+        "sonu"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "Hend Georgy",
+      "group": "qualifiers",
+      "from": "2020-01-01",
+      "calls": [
+        "hend"
+      ],
+      "aliases": [
+        "Hend Gergis"
+      ]
+    },
+    {
+      "name": "Ahmed Siddig",
+      "group": "qualifiers",
+      "from": "2020-01-01",
+      "calls": [
+        "ahmed"
+      ],
+      "aliases": [
+        "Ahmed"
+      ]
+    },
+    {
+      "name": "Ghofran Mohamed",
+      "group": "qualifiers",
+      "from": "2020-01-01",
+      "calls": [
+        "ghofran"
+      ],
+      "aliases": [
+        "Ghofran"
+      ]
+    },
+    {
+      "name": "Jaffar Ismail",
+      "group": "qualifiers",
+      "from": "2020-01-01",
+      "calls": [
+        "jaffar"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "Arya Mohite",
+      "group": "outbound",
+      "from": "2026-10-01",
+      "calls": [
+        "arya"
+      ],
+      "aliases": []
+    },
+    {
+      "name": "Gadera Soliman",
+      "group": "outbound",
+      "from": "2026-10-01",
+      "calls": [
+        "gadira"
+      ],
+      "aliases": [
+        "Gadira Soliman"
+      ],
+      "bp_display": "Gadira Soliman"
+    },
+    {
+      "name": "Moustafa Hawaash",
+      "group": "outbound",
+      "from": "2026-10-01",
+      "calls": [
+        "moustafa"
+      ],
+      "aliases": []
+    }
+  ],
+  "agents": [
+    "Taufeeq Ahmed",
+    "Neha Singh",
+    "Sonu Shah",
+    "Ahmed Siddig",
+    "Ghofran Mohamed",
+    "Jaffar Ismail"
+  ],
+  "retired_agents": {
+    "Hend Georgy": "2026-11-10"
+  },
+  "citroen_specialist": "Jaffar Ismail",
+  "confirmed_aliases": {
+    "Ghofran": "Ghofran Mohamed"
+  },
+  "owner_field": "Owner",
+  "status_field": "Lead_Status",
+  "owner_ids": {
+    "Ahmed Siddig": "6605568000026641106",
+    "Hend Georgy": "6605568000026641131",
+    "Sonu Shah": "6605568000026641156",
+    "Taufeeq Ahmed": "6605568000026641181",
+    "Neha Singh": "6605568000026641227",
+    "Ghofran Mohamed": "6605568000049580053",
+    "Jaffar Ismail": "6605568000049580042"
+  },
+  "pending": {
+    "after_field": "Created_Date",
+    "after_value": "2026-07-18",
+    "empty_field": "No_Answer",
+    "excluded_status_query_values": [
+      "Assigned",
+      "Appointment",
+      "Visits",
+      "Rescheduled",
+      "Booking",
+      "Test Drive",
+      "Quote",
+      "Invoiced",
+      "Not Qualified / Close Lead",
+      "Junk Lead / Lost Lead",
+      "Contact in Future",
+      "Not Interested",
+      "Contact",
+      "Lost",
+      "Wrong Number/Not Related",
+      "Closed"
+    ]
+  },
+  "overdue": {
+    "after_field": "Created_Date",
+    "after_value": "2026-07-18",
+    "exclude_pending": true,
+    "nonempty_field": "No_Answer",
+    "excluded_status_query_values": [
+      "Assigned",
+      "Appointment",
+      "Visits",
+      "Rescheduled",
+      "Booking",
+      "Test Drive",
+      "Quote",
+      "Invoiced",
+      "Not Qualified / Close Lead",
+      "Junk Lead / Lost Lead",
+      "Contact in Future",
+      "Not Interested",
+      "Contact",
+      "Lost",
+      "Wrong Number/Not Related",
+      "Closed"
+    ]
+  },
+  "state": "confirmed",
+  "display_to_api": {
+    "Quote": "Send Quote",
+    "Invoiced": "Invoicing and Delivery",
+    "Not Qualified / Close Lead": "Not Qualified",
+    "Junk Lead / Lost Lead": "Junk Lead"
+  },
+  "query_value_format": "Zoho COQL returns and compares the current displayed picklist values, not historical actual_value metadata.",
+  "reconciliation": {
+    "pending": 68,
+    "overdue": 177,
+    "source": "User screenshot: Supervise 68; Overdue 177",
+    "overdue_note": "Restored the full exclusion list from the original request, which matches the saved filter count. The later paste ended at Test Drive."
+  },
+  "retired_note": "Retired identities keep their Zoho user ID, aliases and history so open leads can be redistributed and past reports stay attributed. They never receive new leads."
+}
